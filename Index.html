@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bir piyola kofe ☕</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+  background: linear-gradient(145deg,#f8eee4,#ead7c5);
+  font-family: Georgia,serif;
+  color: #604638;
+}
+.card {
+  width: 100%;
+  max-width: 430px;
+  background: #fffaf5;
+  border: 1px solid #ead7c5;
+  border-radius: 25px;
+  padding: 30px 22px;
+  text-align: center;
+  box-shadow: 0 15px 45px #76533b20;
+}
+h1 { font-size: 25px; line-height: 1.45; font-weight: normal; }
+p { font-size: 16px; line-height: 1.7; color: #806858; }
+button {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 19px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 6px;
+  background: #805b46;
+  color: white;
+  font-family: inherit;
+}
+.secondary { background: #eee1d5; color: #654b3b; }
+.hidden { display: none; }
+.flower {
+  height: 155px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.peony {
+  position: relative;
+  width: 130px;
+  height: 130px;
+  animation: sway 4s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+.petal {
+  position: absolute;
+  width: 43px;
+  height: 67px;
+  left: 43px;
+  top: 15px;
+  background: linear-gradient(145deg,#f9c9d2,#dc879f);
+  border-radius: 70% 70% 45% 45%;
+  transform-origin: 50% 85%;
+  box-shadow: inset 2px 2px 7px #fff8;
+  animation: open 2s ease-out both;
+}
+.petal:nth-child(1) { transform: rotate(0deg); }
+.petal:nth-child(2) { transform: rotate(45deg); }
+.petal:nth-child(3) { transform: rotate(90deg); }
+.petal:nth-child(4) { transform: rotate(135deg); }
+.petal:nth-child(5) { transform: rotate(180deg); }
+.petal:nth-child(6) { transform: rotate(225deg); }
+.petal:nth-child(7) { transform: rotate(270deg); }
+.petal:nth-child(8) { transform: rotate(315deg); }
+@keyframes open {
+  from { opacity: .2; scale: .3; }
+  to { opacity: 1; scale: 1; }
+}
+.center {
+  position: absolute;
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  background: radial-gradient(#e8b65e,#bd7c43);
+  top: 51px;
+  left: 51px;
+  z-index: 3;
+}
+.days,.times {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 18px 0;
+}
+.days button,.times button { margin: 0; padding: 12px 5px; }
+.selected {
+  outline: 3px solid #c99a78;
+  background: #654331;
+}
+.info {
+  background: #f5e9de;
+  border-radius: 15px;
+  padding: 14px;
+  line-height: 2;
+}
+input {
+  padding: 12px;
+  border: 1px solid #d9c4b1;
+  border-radius: 12px;
+  font-size: 17px;
+}
+</style>
+</head>
+<body>
+<div class="card" id="app">
+  <section id="page1">
+  <div class="flower">
+    <div class="peony">
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="petal"></div>
+      <div class="center"></div>
+    </div>
+  </div>
+
+  <h1>Go‘zal qiz, kayfiyatingiz yo‘qdek ko‘rinadi? 🥺</h1>
+  <p>Balki adashayotgandirman... Lekin kayfiyatingizni biroz ko‘tarishga ruxsat bormi? 😊</p>
+  <button onclick="showPage('page2')">Ha, biroz 😔</button>
+  </section>
+  <section id="page2" class="hidden">
+  <div style="font-size:55px">☕🤎</div>
+  <h1>Kofe ko‘proq yoqadimi yoki yoqimli suhbatmi? 😊</h1>
+  <p>Menimcha, ikkalasini birlashtirish vaqti keldi.</p>
+  <button onclick="showPage('page3')">Xo‘p, mayli ☕</button>
+  <button class="secondary" onclick="showPage('decline')">Bu safar emas 😊</button>
+  <br>
+  <button class="secondary" onclick="showPage('page1')">← Orqaga</button>
+</section>
+
+<section id="decline" class="hidden">
+  <div style="font-size:55px">🌸</div>
+  <h1>Hechqisi yo‘q 🤎</h1>
+  <p>Har bir narsaning o‘z vaqti bor. Taklifim samimiy edi. Qaroringizni hurmat qilaman. Sizga doimo yaxshi kayfiyat tilayman! Kuningiz go‘zal o‘tsin! 🌸</p>
+</section>
+<section id="page3" class="hidden">
+  <div style="font-size:45px">🌷</div>
+  <h1>Qaysi kuni uchrashsak sizga qulay?</h1>
+  <p>O‘zingizga ma’qul kunni tanlang.</p>
+
+  <div class="days" id="days"></div>
+
+  <p id="cafeInfo">Avval kunni tanlang 😊</p>
+
+  <button id="dayNext" onclick="showPage('page4')" disabled>
+    Davom etish →
+  </button>
+
+  <br>
+  <button class="secondary" onclick="showPage('page2')">
+    ← Orqaga
+  </button>
+</section>
+<section id="page4" class="hidden">
+  <div style="font-size:48px">🕰️</div>
+  <h1>Qaysi vaqt sizga qulay?</h1>
+  <p>O‘zingizga mos vaqtni tanlang.</p>
+
+  <div class="times" id="times">
+    <button onclick="chooseTime('14:00',this)">14:00</button>
+    <button onclick="chooseTime('15:00',this)">15:00</button>
+    <button onclick="chooseTime('16:00',this)">16:00</button>
+    <button onclick="chooseTime('17:00',this)">17:00</button>
+    <button onclick="chooseTime('18:00',this)">18:00</button>
+  </div>
+
+  <p>Yoki boshqa vaqtni kiriting:</p>
+  <input type="time" id="customTime" onchange="chooseCustom()">
+
+  <br><br>
+  <button onclick="finish()">Kelishdik! 🤎</button>
+  <br>
+  <button class="secondary" onclick="showPage('page3')">← Orqaga</button>
+</section>
+
+<section id="page5" class="hidden">
+  <div style="font-size:60px">🥰☕</div>
+  <h1>Kelishdik!</h1>
+  <p>Ajoyib! Unda shu kunni yoqimli xotiraga aylantiramiz. ☕🤎</p>
+  <div class="info" id="summary"></div>
+  <p>Tasdiqlash uchun Telegram orqali xabar yuboring.</p>
+  <button onclick="sendTelegram()">Telegramga xabar yuborish 💌</button>
+  <br>
+  <button class="secondary" onclick="showPage('page4')">← Orqaga</button>
+</section>
+
+</div>
+
+<script>
+const cafes = {
+  "Dushanba": "Mazza Cafe",
+  "Seshanba": "Konak",
+  "Chorshanba": "Cofelitto",
+  "Payshanba": "Adinass",
+  "Juma": "One Mart",
+  "Shanba": "Kif Food",
+  "Yakshanba": "Lavanda"
+};
+
+let selectedDay = "";
+let selectedCafe = "";
+let selectedTime = "";
+
+function showPage(id) {
+  document.querySelectorAll("section").forEach(s => {
+    s.classList.add("hidden");
+  });
+  document.getElementById(id).classList.remove("hidden");
+  window.scrollTo(0, 0);
+}
+
+const daysContainer = document.getElementById("days");
+
+Object.entries(cafes).forEach(([day, cafe]) => {
+  const btn = document.createElement("button");
+  btn.textContent = day;
+
+  btn.onclick = () => {
+    selectedDay = day;
+    selectedCafe = cafe;
+
+    document.querySelectorAll(".days button").forEach(b => {
+      b.classList.remove("selected");
+    });
+
+    btn.classList.add("selected");
+    document.getElementById("cafeInfo").innerHTML =
+      "Siz tanlagan joy: <b>" + cafe + "</b>";
+
+    document.getElementById("dayNext").disabled = false;
+  };
+
+  daysContainer.appendChild(btn);
+});
+
+function chooseTime(time, btn) {
+  selectedTime = time;
+
+  document.querySelectorAll(".times button").forEach(b => {
+    b.classList.remove("selected");
+  });
+
+  btn.classList.add("selected");
+  document.getElementById("customTime").value = "";
+}
+
+function chooseCustom() {
+  const value = document.getElementById("customTime").value;
+
+  if (value) {
+    selectedTime = value;
+    document.querySelectorAll(".times button").forEach(b => {
+      b.classList.remove("selected");
+    });
+  }
+}
+
+function finish() {
+  if (!selectedDay || !selectedTime) {
+    alert("Iltimos, kun va vaqtni tanlang 😊");
+    return;
+  }
+
+  document.getElementById("summary").innerHTML =
+    "📅 Kun: <b>" + selectedDay + "</b><br>" +
+    "☕ Kafe: <b>" + selectedCafe + "</b><br>" +
+    "🕒 Vaqt: <b>" + selectedTime + "</b>";
+
+  showPage("page5");
+}
+
+function sendTelegram() {
+  const message =
+    "Assalomu alaykum! Taklifingizga javobim 😊\n" +
+    "Kun: " + selectedDay + "\n" +
+    "Kafe: " + selectedCafe + "\n" +
+    "Vaqt: " + selectedTime;
+
+  const url = "https://t.me/Xojayev_001?text=" +
+    encodeURIComponent(message);
+
+  window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
